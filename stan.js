@@ -137,32 +137,52 @@
     try { window.localStorage.setItem("stan." + naam, waarde ? "1" : "0"); } catch (e) { /* niet erg */ }
   }
 
-  // ---------- Geluid: een kort metalen tikje, zonder geluidsbestanden ----------
+  // ---------- Geluid: een "hmm" of een zucht, ter plekke opgewekt (geen geluidsbestanden) ----------
   var audio = null, geluidAan = lees("geluid", true);
+  var ZUCHT_BIJ = { langeZin: true, herhaling: true, uitroep: true, leeg: true, stilte: true };
   function maakAudio() {
     if (audio) { return; }
     var A = window.AudioContext || window.webkitAudioContext;
     if (A) { try { audio = new A(); } catch (e) { audio = null; } }
   }
-  function tik() {
+  // Een korte, lage brom met gesloten mond die iets in toon zakt.
+  function hmm(ctx, t) {
+    var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(122, t);
+    o.frequency.linearRampToValueAtTime(128, t + 0.12);
+    o.frequency.linearRampToValueAtTime(104, t + 0.5);
+    f.type = "lowpass"; f.frequency.setValueAtTime(430, t); f.Q.setValueAtTime(1.2, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.3, t + 0.07);
+    g.gain.setValueAtTime(0.3, t + 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    o.connect(f); f.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + 0.6);
+  }
+  // Een uitademing: ruis die zachter en doffer wordt.
+  function zucht(ctx, t) {
+    var duur = 1.0, n = Math.floor(ctx.sampleRate * duur);
+    var buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i += 1) { d[i] = Math.random() * 2 - 1; }
+    var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf;
+    f.type = "bandpass"; f.Q.setValueAtTime(0.9, t);
+    f.frequency.setValueAtTime(1500, t);
+    f.frequency.exponentialRampToValueAtTime(480, t + duur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.7, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.3, t + 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start(t); src.stop(t + duur);
+  }
+  window.StanGeluid = { hmm: hmm, zucht: zucht };   // voor de automatische test
+  function geluid(soort) {
     if (!geluidAan || stil || !audio) { return; }
     try {
       if (audio.state === "suspended") { audio.resume(); }
-      var t = audio.currentTime;
-      var uit = audio.createGain();
-      uit.gain.setValueAtTime(0.0001, t);
-      uit.gain.exponentialRampToValueAtTime(0.12, t + 0.004);
-      uit.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      uit.connect(audio.destination);
-      var tonen = [1870, 2790, 4210];        // samen klinkt het als dun staal
-      for (var i = 0; i < tonen.length; i += 1) {
-        var o = audio.createOscillator();
-        o.type = i === 0 ? "triangle" : "sine";
-        o.frequency.setValueAtTime(tonen[i], t);
-        o.connect(uit);
-        o.start(t);
-        o.stop(t + 0.18);
-      }
+      if (ZUCHT_BIJ[soort]) { zucht(audio, audio.currentTime); } else { hmm(audio, audio.currentTime); }
     } catch (e) { /* geen geluid is geen ramp */ }
   }
 
@@ -172,10 +192,10 @@
   var volgendeKlik = 0, typeTimer = null;
   var laatsteOpmerking = 0, laatstePerSoort = {}, wachtend = null, wachtTimer = null, stilteTimer = null;
 
-  function zeg(tekst) {
+  function zeg(tekst, soort) {
     if (typeTimer) { clearInterval(typeTimer); }
     stan.classList.add("talking");
-    tik();
+    geluid(soort);
     var rustig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (rustig) {
       bubble.textContent = tekst;
@@ -214,7 +234,7 @@
     }
     laatsteOpmerking = nu;
     laatstePerSoort[opmerking.soort] = nu;
-    zeg(opmerking.tekst);
+    zeg(opmerking.tekst, opmerking.soort);
   }
 
   function activiteit() {
@@ -348,7 +368,7 @@
     });
     knopGeluid.addEventListener("click", function () {
       geluidAan = !geluidAan; bewaar("geluid", geluidAan); toonKnoppen();
-      if (geluidAan) { maakAudio(); tik(); }
+      if (geluidAan) { maakAudio(); geluid("hmm"); }
     });
 
     toonKnoppen();
