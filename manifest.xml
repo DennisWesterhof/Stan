@@ -6,9 +6,9 @@
   <DefaultLocale>nl-NL</DefaultLocale>
   <DisplayName DefaultValue="Stan"/>
   <Description DefaultValue="Stan, een droge stalen clip die meekijkt terwijl je schrijft."/>
-  <IconUrl DefaultValue="https://denniswesterhof.github.io/stan/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://denniswesterhof.github.io/stan/assets/icon-64.png"/>
-  <SupportUrl DefaultValue="https://github.com/denniswesterhof/stan"/>
+  <IconUrl DefaultValue="https://denniswesterhof.github.io/Stan/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://denniswesterhof.github.io/Stan/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://github.com/DennisWesterhof/Stan"/>
   <AppDomains>
     <AppDomain>https://denniswesterhof.github.io</AppDomain>
   </AppDomains>
@@ -16,7 +16,7 @@
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://denniswesterhof.github.io/stan/taskpane.html"/>
+    <SourceLocation DefaultValue="https://denniswesterhof.github.io/Stan/taskpane.html"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -61,13 +61,13 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://denniswesterhof.github.io/stan/assets/icon-16.png"/>
-        <bt:Image id="Icon.32" DefaultValue="https://denniswesterhof.github.io/stan/assets/icon-32.png"/>
-        <bt:Image id="Icon.80" DefaultValue="https://denniswesterhof.github.io/stan/assets/icon-80.png"/>
+        <bt:Image id="Icon.16" DefaultValue="https://denniswesterhof.github.io/Stan/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://denniswesterhof.github.io/Stan/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://denniswesterhof.github.io/Stan/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://denniswesterhof.github.io/stan/taskpane.html"/>
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/denniswesterhof/stan"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://denniswesterhof.github.io/Stan/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/DennisWesterhof/Stan"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="GetStarted.Title" DefaultValue="Stan staat klaar."/>
