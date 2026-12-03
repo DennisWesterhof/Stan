@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #F3F4F6;
+  color: #1B1F24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  gap: 12px;
+}
+#bubble {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  min-height: 64px;
+  background: #FFFFFF;
+  border: 2px solid #565E69;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+#bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: #FFFFFF;
+  border-right: 2px solid #565E69;
+  border-bottom: 2px solid #565E69;
+  transform: rotate(45deg);
+}
+#stan-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 230px;
+}
+#stan-button:focus-visible { outline: 3px solid #1F5FBF; outline-offset: 4px; border-radius: 12px; }
+#stan { width: 100%; height: auto; display: block; }
+#stan .blink { opacity: 0; }
+#stan.blinking .blink { opacity: 1; }
+#stan .pupil { transition: transform 0.25s ease-out; }
+#stan .brow { transition: transform 0.2s ease-out; }
+#stan.talking .brow { transform: translate(0, -4px) rotate(-3deg); transform-origin: 116px 88px; }
+#hint { font-size: 13px; color: #4A5360; text-align: center; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  #stan .pupil, #stan .brow { transition: none; }
+}
