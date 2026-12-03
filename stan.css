@@ -55,3 +55,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #stan .pupil, #stan .brow { transition: none; }
 }
+#knoppen { display: flex; gap: 8px; }
+#knoppen button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #565E69;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #1B1F24;
+  cursor: pointer;
+}
+#knoppen button:hover { background: #E6E9ED; }
+#knoppen button:focus-visible { outline: 3px solid #1F5FBF; outline-offset: 2px; }
+body.is-stil #bubble { color: #4A5360; }
